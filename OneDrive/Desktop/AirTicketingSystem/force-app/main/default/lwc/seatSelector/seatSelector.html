@@ -1,0 +1,51 @@
+<template>
+    <div class="seat-container">
+        <h3 class="section-title">Select Seats</h3>
+        <p class="section-subtitle">Click an available seat for each passenger. Blue = selected, Gray = taken.</p>
+
+        <!-- Seat Map Legend -->
+        <div class="legend">
+            <span class="legend-item"><span class="swatch available"></span> Available</span>
+            <span class="legend-item"><span class="swatch selected"></span> Your Selection</span>
+            <span class="legend-item"><span class="swatch taken"></span> Taken</span>
+        </div>
+
+        <!-- Cabin sections -->
+        <template for:each={cabinSections} for:item="section">
+            <div key={section.label} class="cabin-section">
+                <p class="cabin-label">{section.label}</p>
+                <div class="seat-grid">
+                    <template for:each={section.seats} for:item="seat">
+                        <button
+                            key={seat.id}
+                            class={seat.cssClass}
+                            disabled={seat.isTaken}
+                            data-seat={seat.id}
+                            onclick={handleSeatClick}
+                            title={seat.id}
+                        >
+                            {seat.id}
+                        </button>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- Passenger-seat assignment summary -->
+        <div class="assignment-summary">
+            <h4>Seat Assignments</h4>
+            <template for:each={passengers} for:item="pax">
+                <div key={pax.index} class="assignment-row">
+                    <span class="pax-name">{pax.firstName} {pax.lastName}</span>
+                    <span class="pax-seat">{pax.seatNumber}</span>
+                </div>
+            </template>
+        </div>
+
+        <template if:true={validationError}>
+            <p class="validation-error">{validationError}</p>
+        </template>
+
+        <button class="continue-btn" onclick={handleContinue}>Continue to Payment</button>
+    </div>
+</template>

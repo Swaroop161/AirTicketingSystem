@@ -1,0 +1,48 @@
+<template>
+    <div class="flight-card">
+        <!-- Airline Header -->
+        <div class="card-header">
+            <span class="airline-code">{flight.AirlineCode__c}</span>
+            <span class="flight-number">{flight.FlightNumber__c}</span>
+            <span class="aircraft">{flight.Aircraft__c}</span>
+        </div>
+
+        <!-- Route & Times -->
+        <div class="route-row">
+            <div class="time-block">
+                <p class="time">{departureTime}</p>
+                <p class="city">{flight.Origin__c}</p>
+            </div>
+
+            <div class="duration-block">
+                <p class="duration">{flightDuration}</p>
+                <div class="route-line">
+                    <span class="dot"></span>
+                    <span class="line"></span>
+                    <span class="plane">&#9992;</span>
+                    <span class="line"></span>
+                    <span class="dot"></span>
+                </div>
+                <p class="nonstop">Non-stop</p>
+            </div>
+
+            <div class="time-block time-block--right">
+                <p class="time">{arrivalTime}</p>
+                <p class="city">{flight.Destination__c}</p>
+            </div>
+        </div>
+
+        <!-- Footer: Price + Seats + Book -->
+        <div class="card-footer">
+            <div class="seats-info">
+                <span class="seats-badge">{flight.AvailableSeats__c} seats left</span>
+            </div>
+            <div class="price-block">
+                <span class="price-label">from</span>
+                <span class="price">{displayPrice}</span>
+                <span class="price-per">per person</span>
+            </div>
+            <button class="book-btn" onclick={handleBookNow}>Book Now</button>
+        </div>
+    </div>
+</template>

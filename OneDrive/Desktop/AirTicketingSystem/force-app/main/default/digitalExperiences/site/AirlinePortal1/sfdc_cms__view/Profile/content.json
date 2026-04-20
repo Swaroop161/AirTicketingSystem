@@ -1,0 +1,53 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Profile",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "id" : "89450ccb-7628-44cb-83a7-70d9d4fd8cb1",
+        "name" : "header",
+        "title" : "header",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : { },
+          "definition" : "c:userProfile",
+          "id" : "81f369a1-f0b6-4978-a293-3a25d083c62b",
+          "type" : "component"
+        } ],
+        "id" : "ecee9717-a84c-4d88-8b1f-0d22d13b791c",
+        "name" : "content",
+        "title" : "content",
+        "type" : "region"
+      }, {
+        "id" : "cf553e84-0bbe-4cf6-825b-78c672bbbad6",
+        "name" : "footer",
+        "title" : "footer",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "pageTitle" : "Profile",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "3b48d981-93b9-4581-ba30-b1bd3a11d371",
+          "type" : "component"
+        } ],
+        "id" : "adfd4440-77f4-4e1b-a1e9-d366fb93c6bb",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsOneColLayout",
+      "id" : "c12dd7c2-bc64-46a3-a0b5-ca0bdc4c588f",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "custom-profile"
+  },
+  "urlName" : "profile"
+}

@@ -1,0 +1,24 @@
+Dear {!Booking__c.Customer__r.Name},
+
+Your flight booking has been confirmed!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+BOOKING DETAILS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Booking Reference : {!Booking__c.Name}
+Flight            : {!Booking__c.Flight__r.Name}
+From              : {!Booking__c.Flight__r.Origin__c}
+To                : {!Booking__c.Flight__r.Destination__c}
+Departure         : {!Booking__c.Flight__r.DepartureDateTime__c}
+Status            : {!Booking__c.Status__c}
+Payment Status    : {!Booking__c.PaymentStatus__c}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Please keep this email as your booking reference.
+
+Thank you for choosing AirlinePortal!
+
+Regards,
+AirlinePortal Team

@@ -1,0 +1,130 @@
+<template>
+    <div class="profile-container">
+        <h2 class="page-title">My Profile</h2>
+
+        <template if:true={isLoading}>
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading your profile...</p>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <div class="profile-card">
+                <!-- Avatar -->
+                <div class="avatar-section">
+                    <div class="avatar">{initials}</div>
+                    <div class="user-meta">
+                        <p class="full-name">{fullName}</p>
+                        <p class="email">{contact.Email}</p>
+                    </div>
+                </div>
+
+                <!-- Edit Form -->
+                <div class="form-section">
+                    <h3 class="section-title">Personal Information</h3>
+                    <div class="form-grid">
+                        <div class="field-group">
+                            <label>First Name</label>
+                            <input
+                                type="text"
+                                class="form-input"
+                                value={firstName}
+                                onchange={handleFirstName}
+                                disabled={isNotEditing}
+                            />
+                        </div>
+                        <div class="field-group">
+                            <label>Last Name</label>
+                            <input
+                                type="text"
+                                class="form-input"
+                                value={lastName}
+                                onchange={handleLastName}
+                                disabled={isNotEditing}
+                            />
+                        </div>
+                        <div class="field-group">
+                            <label>Phone</label>
+                            <input
+                                type="tel"
+                                class="form-input"
+                                value={phone}
+                                placeholder="+1 234 567 8900"
+                                onchange={handlePhone}
+                                disabled={isNotEditing}
+                            />
+                        </div>
+                        <div class="field-group">
+                            <label>Email</label>
+                            <input
+                                type="email"
+                                class="form-input form-input--readonly"
+                                value={contact.Email}
+                                readonly
+                            />
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">Address</h3>
+                    <div class="form-grid">
+                        <div class="field-group field-group--full">
+                            <label>Street</label>
+                            <input
+                                type="text"
+                                class="form-input"
+                                value={mailingStreet}
+                                placeholder="123 Main St"
+                                onchange={handleStreet}
+                                disabled={isNotEditing}
+                            />
+                        </div>
+                        <div class="field-group">
+                            <label>City</label>
+                            <input
+                                type="text"
+                                class="form-input"
+                                value={mailingCity}
+                                placeholder="New York"
+                                onchange={handleCity}
+                                disabled={isNotEditing}
+                            />
+                        </div>
+                        <div class="field-group">
+                            <label>Country</label>
+                            <input
+                                type="text"
+                                class="form-input"
+                                value={mailingCountry}
+                                placeholder="United States"
+                                onchange={handleCountry}
+                                disabled={isNotEditing}
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <template if:true={successMessage}>
+                    <p class="success-message">{successMessage}</p>
+                </template>
+                <template if:true={errorMessage}>
+                    <p class="error-message">{errorMessage}</p>
+                </template>
+
+                <!-- Actions -->
+                <div class="form-actions">
+                    <template if:false={isEditing}>
+                        <button class="btn btn--primary" onclick={enableEditing}>Edit Profile</button>
+                    </template>
+                    <template if:true={isEditing}>
+                        <button class="btn btn--secondary" onclick={cancelEditing}>Cancel</button>
+                        <button class="btn btn--primary" onclick={saveProfile} disabled={isSaving}>
+                            <template if:true={isSaving}>Saving...</template>
+                            <template if:false={isSaving}>Save Changes</template>
+                        </button>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

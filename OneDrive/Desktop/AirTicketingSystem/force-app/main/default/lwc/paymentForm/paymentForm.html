@@ -1,0 +1,89 @@
+<template>
+    <div class="payment-container">
+        <h3 class="section-title">Payment Details</h3>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <h4>Order Summary</h4>
+            <div class="summary-row">
+                <span>Flight</span>
+                <span>{flightSummary}</span>
+            </div>
+            <div class="summary-row">
+                <span>Passengers</span>
+                <span>{passengerCount}</span>
+            </div>
+            <div class="summary-row summary-row--total">
+                <span>Total Amount</span>
+                <span class="total-price">{formattedTotal}</span>
+            </div>
+        </div>
+
+        <!-- Mock Payment Notice (replace with Stripe in production) -->
+        <div class="mock-notice">
+            <span>&#9888;</span> This is a <strong>mock payment</strong> for development.
+            No real card will be charged.
+        </div>
+
+        <!-- Card Form (mock) -->
+        <div class="card-form">
+            <div class="field-group">
+                <label>Cardholder Name</label>
+                <input
+                    type="text"
+                    class="form-input"
+                    placeholder="John Doe"
+                    value={cardholderName}
+                    onchange={handleCardholderName}
+                />
+            </div>
+            <div class="field-group">
+                <label>Card Number</label>
+                <input
+                    type="text"
+                    class="form-input"
+                    placeholder="4242 4242 4242 4242"
+                    maxlength="19"
+                    value={cardNumber}
+                    onchange={handleCardNumber}
+                    oninput={formatCardNumber}
+                />
+            </div>
+            <div class="card-row">
+                <div class="field-group">
+                    <label>Expiry Date</label>
+                    <input
+                        type="text"
+                        class="form-input"
+                        placeholder="MM/YY"
+                        maxlength="5"
+                        value={expiryDate}
+                        onchange={handleExpiry}
+                    />
+                </div>
+                <div class="field-group field-group--sm">
+                    <label>CVV</label>
+                    <input
+                        type="password"
+                        class="form-input"
+                        placeholder="•••"
+                        maxlength="4"
+                        value={cvv}
+                        onchange={handleCvv}
+                    />
+                </div>
+            </div>
+        </div>
+
+        <template if:true={errorMessage}>
+            <p class="error-message">{errorMessage}</p>
+        </template>
+
+        <button class="pay-btn" onclick={handlePay} disabled={isProcessing}>
+            <template if:true={isProcessing}>Processing Payment...</template>
+            <template if:false={isProcessing}>Pay {formattedTotal}</template>
+        </button>
+
+        <p class="secure-notice">&#128274; Secured by mock payment gateway &mdash; for development only</p>
+    </div>
+</template>

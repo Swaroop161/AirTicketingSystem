@@ -1,0 +1,72 @@
+<template>
+    <div class="bookings-container">
+        <div class="page-header">
+            <h2 class="page-title">My Bookings</h2>
+            <button class="new-booking-btn" onclick={handleNewBooking}>+ Book a Flight</button>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class={tabAllClass}      onclick={filterAll}>All</button>
+            <button class={tabUpcomingClass} onclick={filterUpcoming}>Upcoming</button>
+            <button class={tabPastClass}     onclick={filterPast}>Past / Cancelled</button>
+        </div>
+
+        <!-- Loading -->
+        <template if:true={isLoading}>
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading your bookings...</p>
+            </div>
+        </template>
+
+        <!-- Error -->
+        <template if:true={hasError}>
+            <div class="error-state">
+                <p>{errorMessage}</p>
+                <button onclick={loadBookings}>Retry</button>
+            </div>
+        </template>
+
+        <!-- Empty -->
+        <template if:true={isEmpty}>
+            <div class="empty-state">
+                <p class="empty-icon">&#128194;</p>
+                <h3>No bookings found</h3>
+                <p>Your upcoming flights will appear here.</p>
+                <button class="new-booking-btn" onclick={handleNewBooking}>Book Your First Flight</button>
+            </div>
+        </template>
+
+        <!-- Booking Cards -->
+        <template if:true={hasBookings}>
+            <div class="bookings-list">
+                <template for:each={filteredBookings} for:item="booking">
+                    <div key={booking.Id}>
+                        <c-booking-card
+                            booking={booking}
+                            oncancelbooking={handleCancelBooking}
+                        ></c-booking-card>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Cancel Confirmation Modal -->
+        <template if:true={showCancelModal}>
+            <div class="modal-overlay" onclick={closeCancelModal}>
+                <div class="modal" onclick={stopPropagation}>
+                    <h3>Cancel Booking</h3>
+                    <p>Are you sure you want to cancel booking <strong>{cancelBookingRef}</strong>?</p>
+                    <div class="modal-actions">
+                        <button class="btn btn--secondary" onclick={closeCancelModal}>Keep Booking</button>
+                        <button class="btn btn--danger" onclick={confirmCancel} disabled={isCancelling}>
+                            <template if:true={isCancelling}>Cancelling...</template>
+                            <template if:false={isCancelling}>Yes, Cancel</template>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

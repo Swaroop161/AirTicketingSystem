@@ -1,0 +1,12 @@
+{
+  "type" : "sfdc_cms__route",
+  "title" : "Booking Flow",
+  "contentBody" : {
+    "activeViewId" : "Booking_Flow",
+    "configurationTags" : [ ],
+    "pageAccess" : "UseParent",
+    "routeType" : "custom-booking",
+    "urlPrefix" : "booking"
+  },
+  "urlName" : "booking-flow"
+}

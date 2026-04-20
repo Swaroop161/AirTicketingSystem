@@ -1,0 +1,164 @@
+.booking-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.1rem 1.4rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.2s;
+}
+
+.booking-card:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.09);
+}
+
+.booking-card--cancelled {
+    border-color: #fecaca;
+    background: #fff5f5;
+    opacity: 0.75;
+}
+
+.booking-card--completed {
+    border-color: #d1fae5;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.9rem;
+}
+
+.route-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.route {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.flight-num {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+/* Status badges */
+.status-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.65rem;
+    border-radius: 99px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.status-badge--confirmed  { background: #dcfce7; color: #166534; }
+.status-badge--pending    { background: #fef9c3; color: #854d0e; }
+.status-badge--cancelled  { background: #fee2e2; color: #991b1b; }
+.status-badge--completed  { background: #e0f2fe; color: #075985; }
+
+/* Times */
+.times-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+    padding: 0.75rem 0;
+}
+
+.time-block { text-align: left; }
+.time-block--right { text-align: right; }
+
+.time {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.date {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin: 0.15rem 0 0 0;
+}
+
+.duration {
+    font-size: 0.85rem;
+    color: #64748b;
+    text-align: center;
+}
+
+/* Footer */
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.ref-block {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.ref-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+.ref {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.amount-block {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.amount {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.payment-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 99px;
+    text-transform: uppercase;
+}
+
+.payment-badge--paid      { background: #dcfce7; color: #166534; }
+.payment-badge--unpaid    { background: #fef9c3; color: #854d0e; }
+.payment-badge--refunded  { background: #f1f5f9; color: #475569; }
+.payment-badge--failed    { background: #fee2e2; color: #991b1b; }
+
+.cancel-btn {
+    background: none;
+    border: 1px solid #dc2626;
+    color: #dc2626;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.cancel-btn:hover {
+    background: #dc2626;
+    color: #fff;
+}

@@ -1,0 +1,53 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "My Bookings",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "id" : "8c293b85-605e-4b5a-afb7-8f6fa7728728",
+        "name" : "header",
+        "title" : "header",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : { },
+          "definition" : "c:myBookings",
+          "id" : "87382041-88d1-48c0-a352-17721e6171a6",
+          "type" : "component"
+        } ],
+        "id" : "7743dd79-c75a-44fc-a342-91445bb344e6",
+        "name" : "content",
+        "title" : "content",
+        "type" : "region"
+      }, {
+        "id" : "878f7f30-1169-4f2b-9e1e-d0b1ff64ab6d",
+        "name" : "footer",
+        "title" : "footer",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "pageTitle" : "My Bookings",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "64967b2d-e2d1-452c-bae9-0b476dc8256f",
+          "type" : "component"
+        } ],
+        "id" : "42d72716-4d6d-4048-9889-11bc5acc0521",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsOneColLayout",
+      "id" : "3d09ba84-8e09-41d0-9702-e1c44d0ffa98",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "custom-my-bookings"
+  },
+  "urlName" : "my-bookings"
+}

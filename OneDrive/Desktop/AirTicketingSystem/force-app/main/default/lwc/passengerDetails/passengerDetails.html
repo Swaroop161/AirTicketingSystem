@@ -1,0 +1,110 @@
+<template>
+    <div class="passenger-container">
+        <h3 class="section-title">Passenger Information</h3>
+        <p class="section-subtitle">Please enter details for each passenger exactly as they appear on their ID/passport.</p>
+
+        <template for:each={passengerForms} for:item="pax" for:index="idx">
+            <div key={pax.index} class="passenger-card">
+                <div class="passenger-header">
+                    <span class="pax-number">Passenger {pax.displayIndex}</span>
+                    <span class="pax-class">{pax.ticketType}</span>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field-group">
+                        <label>First Name *</label>
+                        <input
+                            type="text"
+                            class="form-input"
+                            data-index={pax.index}
+                            data-field="firstName"
+                            value={pax.firstName}
+                            placeholder="As on passport"
+                            onchange={handleFieldChange}
+                        />
+                    </div>
+                    <div class="field-group">
+                        <label>Last Name *</label>
+                        <input
+                            type="text"
+                            class="form-input"
+                            data-index={pax.index}
+                            data-field="lastName"
+                            value={pax.lastName}
+                            placeholder="As on passport"
+                            onchange={handleFieldChange}
+                        />
+                    </div>
+                    <div class="field-group">
+                        <label>Date of Birth</label>
+                        <input
+                            type="date"
+                            class="form-input"
+                            data-index={pax.index}
+                            data-field="dateOfBirth"
+                            value={pax.dateOfBirth}
+                            onchange={handleFieldChange}
+                        />
+                    </div>
+                    <div class="field-group">
+                        <label>Gender</label>
+                        <select
+                            class="form-input"
+                            data-index={pax.index}
+                            data-field="gender"
+                            onchange={handleFieldChange}
+                        >
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>Passport Number</label>
+                        <input
+                            type="text"
+                            class="form-input"
+                            data-index={pax.index}
+                            data-field="passportNumber"
+                            value={pax.passportNumber}
+                            placeholder="Optional"
+                            onchange={handleFieldChange}
+                        />
+                    </div>
+                    <div class="field-group">
+                        <label>Nationality</label>
+                        <input
+                            type="text"
+                            class="form-input"
+                            data-index={pax.index}
+                            data-field="nationality"
+                            value={pax.nationality}
+                            placeholder="Optional"
+                            onchange={handleFieldChange}
+                        />
+                    </div>
+                    <div class="field-group">
+                        <label>Ticket Class *</label>
+                        <select
+                            class="form-input"
+                            data-index={pax.index}
+                            data-field="ticketType"
+                            onchange={handleFieldChange}
+                        >
+                            <option value="Economy" selected={pax.isEconomy}>Economy</option>
+                            <option value="Business" selected={pax.isBusiness}>Business</option>
+                            <option value="First Class" selected={pax.isFirstClass}>First Class</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <template if:true={validationError}>
+            <p class="validation-error">{validationError}</p>
+        </template>
+
+        <button class="continue-btn" onclick={handleContinue}>Continue to Seat Selection</button>
+    </div>
+</template>

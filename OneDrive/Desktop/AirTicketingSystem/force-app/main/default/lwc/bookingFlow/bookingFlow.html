@@ -1,0 +1,73 @@
+<template>
+    <div class="booking-wrapper">
+        <!-- Flight Summary Header -->
+        <div class="flight-header">
+            <div class="flight-route">{flight.Origin__c} &rarr; {flight.Destination__c}</div>
+            <div class="flight-meta">
+                {flight.AirlineCode__c} {flight.FlightNumber__c}
+                &bull; {departureFormatted} &bull; {passengerCount} passenger(s)
+            </div>
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+            <div class={step1Class}>
+                <span class="step-num">1</span>
+                <span class="step-label">Passengers</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class={step2Class}>
+                <span class="step-num">2</span>
+                <span class="step-label">Seats</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class={step3Class}>
+                <span class="step-num">3</span>
+                <span class="step-label">Payment</span>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <template if:true={isLoading}>
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading flight details...</p>
+            </div>
+        </template>
+
+        <!-- Step 1: Passenger Details -->
+        <template if:true={showPassengers}>
+            <c-passenger-details
+                passenger-count={passengerCount}
+                default-cabin-class={cabinClass}
+                onpassengerscomplete={handlePassengersComplete}
+            ></c-passenger-details>
+        </template>
+
+        <!-- Step 2: Seat Selection -->
+        <template if:true={showSeats}>
+            <c-seat-selector
+                passengers={passengers}
+                onseatscomplete={handleSeatsComplete}
+            ></c-seat-selector>
+        </template>
+
+        <!-- Error -->
+        <template if:true={bookingError}>
+            <div class="booking-error">
+                <p>&#9888; {bookingError}</p>
+            </div>
+        </template>
+
+        <!-- Step 3: Payment -->
+        <template if:true={showPayment}>
+            <c-payment-form
+                booking-id={bookingId}
+                total-amount={totalAmount}
+                passenger-count={passengerCount}
+                flight-summary={flightSummary}
+                onpaymentcomplete={handlePaymentComplete}
+            ></c-payment-form>
+        </template>
+    </div>
+</template>

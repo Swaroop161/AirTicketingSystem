@@ -1,0 +1,62 @@
+<template>
+    <div class="results-container">
+        <!-- Search Summary Bar -->
+        <div class="search-summary">
+            <span class="route">{origin} &rarr; {destination}</span>
+            <span class="meta">{travelDate} &bull; {passengers} passenger(s) &bull; {cabinClass}</span>
+            <button class="modify-btn" onclick={handleModifySearch}>Modify Search</button>
+        </div>
+
+        <!-- Loading -->
+        <template if:true={isLoading}>
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Searching for available flights...</p>
+            </div>
+        </template>
+
+        <!-- Error -->
+        <template if:true={hasError}>
+            <div class="error-state">
+                <p class="error-icon">&#9888;</p>
+                <p>{errorMessage}</p>
+                <button class="retry-btn" onclick={handleSearch}>Try Again</button>
+            </div>
+        </template>
+
+        <!-- No Results -->
+        <template if:true={noResults}>
+            <div class="empty-state">
+                <p class="empty-icon">&#9992;</p>
+                <h3>No flights found</h3>
+                <p>Try different dates or destinations.</p>
+            </div>
+        </template>
+
+        <!-- Results -->
+        <template if:true={hasResults}>
+            <!-- Sort Controls -->
+            <div class="sort-bar">
+                <span class="results-count">{flights.length} flight(s) found</span>
+                <div class="sort-controls">
+                    <span>Sort by:</span>
+                    <button class={sortPriceClass} onclick={sortByPrice}>Price</button>
+                    <button class={sortTimeClass} onclick={sortByTime}>Departure</button>
+                </div>
+            </div>
+
+            <!-- Flight Cards -->
+            <div class="flights-list">
+                <template for:each={flights} for:item="flight">
+                    <div key={flight.Id} class="card-wrapper">
+                        <c-flight-card
+                            flight={flight}
+                            cabin-class={cabinClass}
+                            onbook={handleBookFlight}
+                        ></c-flight-card>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

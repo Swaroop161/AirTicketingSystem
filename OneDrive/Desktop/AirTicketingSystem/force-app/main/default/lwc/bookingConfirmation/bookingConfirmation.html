@@ -1,0 +1,74 @@
+<template>
+    <div class="confirmation-wrapper">
+        <!-- Success Banner -->
+        <div class="success-banner">
+            <div class="checkmark">&#10003;</div>
+            <h2>Booking Confirmed!</h2>
+            <p>Your flight has been booked successfully. A confirmation will be sent to your email.</p>
+        </div>
+
+        <!-- Booking Reference Card -->
+        <div class="ref-card">
+            <p class="ref-label">Booking Reference</p>
+            <p class="ref-number">{bookingRef}</p>
+        </div>
+
+        <!-- Loading details -->
+        <template if:true={isLoading}>
+            <div class="loading-state">
+                <div class="spinner"></div>
+            </div>
+        </template>
+
+        <!-- Booking Details -->
+        <template if:true={hasBooking}>
+            <div class="details-card">
+                <h3 class="card-title">Flight Details</h3>
+                <div class="detail-row">
+                    <span class="label">Flight</span>
+                    <span>{booking.Flight__r.AirlineCode__c} {booking.Flight__r.FlightNumber__c}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Route</span>
+                    <span>{booking.Flight__r.Origin__c} &rarr; {booking.Flight__r.Destination__c}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Departure</span>
+                    <span>{departureFormatted}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Arrival</span>
+                    <span>{arrivalFormatted}</span>
+                </div>
+                <div class="detail-row detail-row--highlight">
+                    <span class="label">Total Paid</span>
+                    <span class="total">{formattedTotal}</span>
+                </div>
+            </div>
+
+            <!-- Passengers -->
+            <div class="details-card">
+                <h3 class="card-title">Passengers</h3>
+                <template for:each={booking.Passengers__r} for:item="pax">
+                    <div key={pax.Id} class="passenger-row">
+                        <span class="pax-name">{pax.FirstName__c} {pax.LastName__c}</span>
+                        <span class="pax-info">{pax.TicketType__c} &bull; Seat {pax.SeatNumber__c}</span>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+            <button class="btn btn--secondary" onclick={handleViewBookings}>View My Bookings</button>
+            <button class="btn btn--ticket" onclick={handleSendETicket} disabled={isSendingTicket}>
+                <template if:true={isSendingTicket}>Sending...</template>
+                <template if:false={isSendingTicket}>&#9993; Send E-Ticket</template>
+            </button>
+            <button class="btn btn--primary" onclick={handleBookAnother}>Book Another Flight</button>
+        </div>
+        <template if:true={ticketMessage}>
+            <div class="ticket-message">{ticketMessage}</div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <description>Prevents booking creation if the flight has no available seats.</description>
+    <interviewLabel>Overbooking Prevention {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Overbooking Prevention</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value><stringValue>LightningFlowBuilder</stringValue></value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>176</locationX>
+        <locationY>48</locationY>
+        <doesRequireRecordChangedToMeetCriteria>false</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Flight__c</field>
+            <operator>IsNull</operator>
+            <value><booleanValue>false</booleanValue></value>
+        </filters>
+        <object>Booking__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+        <connector>
+            <targetReference>Get_Flight</targetReference>
+        </connector>
+    </start>
+    <recordLookups>
+        <name>Get_Flight</name>
+        <label>Get Flight</label>
+        <locationX>176</locationX>
+        <locationY>168</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Seats</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Flight__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Flight__c</object>
+        <outputAssignments>
+            <assignToReference>varAvailableSeats</assignToReference>
+            <field>AvailableSeats__c</field>
+        </outputAssignments>
+    </recordLookups>
+    <decisions>
+        <name>Check_Seats</name>
+        <label>Check Available Seats</label>
+        <locationX>176</locationX>
+        <locationY>288</locationY>
+        <defaultConnectorLabel>Seats Available</defaultConnectorLabel>
+        <rules>
+            <name>No_Seats_Available</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>varAvailableSeats</leftValueReference>
+                <operator>LessThanOrEqualTo</operator>
+                <rightValue><numberValue>0.0</numberValue></rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Block_Booking</targetReference>
+            </connector>
+            <label>No Seats Available</label>
+        </rules>
+    </decisions>
+    <customErrors>
+        <name>Block_Booking</name>
+        <label>Block Booking</label>
+        <locationX>352</locationX>
+        <locationY>408</locationY>
+        <customErrorMessages>
+            <errorMessage>Sorry, this flight is fully booked. No seats are available.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <variables>
+        <name>varAvailableSeats</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value><numberValue>0.0</numberValue></value>
+    </variables>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,53 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Confirmation",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "id" : "a81364ca-9569-4fcd-a9e7-3436e7718483",
+        "name" : "header",
+        "title" : "header",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : { },
+          "definition" : "c:bookingConfirmation",
+          "id" : "1f8783ae-eca4-4396-b86b-31694d23d8a0",
+          "type" : "component"
+        } ],
+        "id" : "502c4146-c905-4eb9-9996-57c8d6ed3f1d",
+        "name" : "content",
+        "title" : "content",
+        "type" : "region"
+      }, {
+        "id" : "c4c6d63a-1c20-4550-91b8-9b4626d2770e",
+        "name" : "footer",
+        "title" : "footer",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "pageTitle" : "Confirmation",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "d61628ab-8b4a-4b51-ba3a-c795d596f1ee",
+          "type" : "component"
+        } ],
+        "id" : "0725aa16-83ad-4fa6-a398-1580608a7b1c",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsOneColLayout",
+      "id" : "fd1100c9-3bef-4746-af87-a07319d37438",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "custom-confirmation"
+  },
+  "urlName" : "confirmation"
+}

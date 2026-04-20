@@ -1,0 +1,43 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Booking Flow",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : { },
+          "definition" : "c:bookingFlow",
+          "id" : "2011ab3e-91d3-49f1-a7a5-cbfd2d0021c8",
+          "type" : "component"
+        } ],
+        "id" : "17ad7fdc-197b-4636-8254-b308842f5a1a",
+        "name" : "content",
+        "title" : "content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "pageTitle" : "Booking Flow",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "66bbcca6-a339-410d-9b85-95e0887de3c5",
+          "type" : "component"
+        } ],
+        "id" : "78603697-7d9f-4950-b4f6-456acff8156f",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "embedded_service_iframe:frameLayout",
+      "id" : "7b5b9c58-f5e9-4ee4-b34e-c03eb504f8fe",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "custom-booking"
+  },
+  "urlName" : "booking-flow"
+}

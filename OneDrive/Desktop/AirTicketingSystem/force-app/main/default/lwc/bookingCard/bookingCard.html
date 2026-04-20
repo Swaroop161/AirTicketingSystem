@@ -1,0 +1,40 @@
+<template>
+    <div class={cardClass}>
+        <!-- Header: Route + Status -->
+        <div class="card-header">
+            <div class="route-info">
+                <span class="route">{booking.Flight__r.Origin__c} &rarr; {booking.Flight__r.Destination__c}</span>
+                <span class="flight-num">{booking.Flight__r.AirlineCode__c} {booking.Flight__r.FlightNumber__c}</span>
+            </div>
+            <span class={statusBadgeClass}>{booking.Status__c}</span>
+        </div>
+
+        <!-- Flight Times -->
+        <div class="times-row">
+            <div class="time-block">
+                <p class="time">{departureTime}</p>
+                <p class="date">{departureDate}</p>
+            </div>
+            <div class="duration">&#9992; Non-stop</div>
+            <div class="time-block time-block--right">
+                <p class="time">{arrivalTime}</p>
+                <p class="date">{arrivalDate}</p>
+            </div>
+        </div>
+
+        <!-- Footer: Ref + Amount + Action -->
+        <div class="card-footer">
+            <div class="ref-block">
+                <span class="ref-label">Ref</span>
+                <span class="ref">{booking.Name}</span>
+            </div>
+            <div class="amount-block">
+                <span class="amount">{formattedAmount}</span>
+                <span class={paymentBadgeClass}>{booking.PaymentStatus__c}</span>
+            </div>
+            <template if:true={canCancel}>
+                <button class="cancel-btn" onclick={handleCancel}>Cancel</button>
+            </template>
+        </div>
+    </div>
+</template>
